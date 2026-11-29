@@ -1,337 +1,164 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>生活事件壓力量表 (Life Events Stress Scale)</title>
-    <style>
-        :root {
-            --primary: #1a5276;
-            --secondary: #2980b9;
-            --bg-light: #f4f7f9;
-            --text-dark: #2c3e50;
-            --border-color: #d6eaf8;
-            --low-risk: #27ae60;
-            --med-risk: #f39c12;
-            --high-risk: #c0392b;
-        }
-        * {
-            box-sizing: border-box;
-            font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", sans-serif;
-        }
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            margin: 0;
-            padding: 20px;
-            line-height: 1.5;
-        }
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-        header {
-            text-align: center;
-            border-bottom: 3px solid var(--primary);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-        }
-        header h1 {
-            color: var(--primary);
-            margin: 0 0 8px 0;
-            font-size: 26px;
-        }
-        header p {
-            color: #555;
-            margin: 0;
-            font-size: 14px;
-        }
-        .user-info {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            background: #ebf5fb;
-            padding: 12px 18px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .user-info label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: bold;
-            color: var(--primary);
-        }
-        .user-info input {
-            padding: 5px 10px;
-            border: 1px solid #aed6f1;
-            border-radius: 4px;
-            font-size: 14px;
-        }
-        .instruction {
-            background: #fdfefe;
-            border-left: 4px solid var(--secondary);
-            padding: 10px 15px;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-        /* 左右兩欄直向排列，完全跟足圖片順序 */
-        .events-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            align-items: start;
-        }
-        .events-col {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .col-header {
-            display: flex;
-            justify-content: space-between;
-            background: #aed6f1;
-            color: var(--primary);
-            font-weight: bold;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-        }
-        .event-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 8px 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            cursor: pointer;
-            background: #fff;
-            transition: background-color 0.2s;
-        }
-        .event-item:hover {
-            background-color: #ebf5fb;
-        }
-        .event-item.checked {
-            background-color: #d4e6f1;
-            border-color: var(--secondary);
-            font-weight: bold;
-        }
-        .event-left {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            padding-right: 8px;
-        }
-        .event-left input[type="checkbox"] {
-            margin-top: 4px;
-            transform: scale(1.2);
-            cursor: pointer;
-        }
-        .event-num {
-            color: var(--secondary);
-            font-weight: bold;
-            min-width: 24px;
-        }
-        .event-note {
-            display: block;
-            font-size: 12px;
-            color: #666;
-            font-weight: normal;
-        }
-        .event-score {
-            background: var(--primary);
-            color: #fff;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-        .result-section {
-            margin-top: 30px;
-            padding: 20px;
-            border-radius: 10px;
-            background: #f8f9f9;
-            border: 2px solid var(--primary);
-        }
-        .score-display {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 12px;
-            margin-bottom: 12px;
-        }
-        .total-score-box {
-            font-size: 20px;
-            font-weight: bold;
-        }
-        .total-score-num {
-            font-size: 32px;
-            color: var(--primary);
-            margin: 0 5px;
-        }
-        .risk-badge {
-            padding: 6px 14px;
-            border-radius: 6px;
-            color: #fff;
-            font-weight: bold;
-        }
-        .risk-low { background-color: var(--low-risk); }
-        .risk-med { background-color: var(--med-risk); }
-        .risk-high { background-color: var(--high-risk); }
-        .selected-summary {
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px dashed #ccc;
-            font-size: 14px;
-        }
-        .selected-summary ul {
-            margin: 8px 0 0 0;
-            padding-left: 20px;
-            columns: 2;
-        }
-        .actions {
-            margin-top: 20px;
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-        }
-        button {
-            padding: 10px 22px;
-            font-size: 15px;
-            font-weight: bold;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        button:hover {
-            opacity: 0.9;
-        }
-        .btn-print {
-            background-color: var(--primary);
-            color: white;
-        }
-        .btn-reset {
-            background-color: #95a5a6;
-            color: white;
-        }
-        footer {
-            margin-top: 25px;
-            padding-top: 12px;
-            border-top: 1px solid #eee;
-            font-size: 12px;
-            color: #666;
-        }
-        @media (max-width: 768px) {
-            .events-columns {
-                grid-template-columns: 1fr;
-                gap: 8px;
-            }
-            .selected-summary ul {
-                columns: 1;
-            }
-        }
-        @media print {
-            body {
-                background: #fff;
-                padding: 0;
-            }
-            .container {
-                box-shadow: none;
-                padding: 0;
-                max-width: 100%;
-            }
-            .actions, .instruction {
-                display: none !important;
-            }
-            .events-columns {
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-            }
-            .events-col {
-                gap: 3px;
-            }
-            .col-header {
-                padding: 3px 6px;
-                font-size: 10px;
-                background: #e1eef7 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            .event-item {
-                padding: 2px 6px;
-                font-size: 11px;
-                border: 1px solid #ccc;
-            }
-            .event-score {
-                background: #eee !important;
-                color: #000 !important;
-                border: 1px solid #999;
-                font-size: 10px;
-                padding: 1px 4px;
-            }
-            .event-item.checked {
-                background-color: #e8f4f8 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            .result-section {
-                margin-top: 12px;
-                padding: 12px;
-                page-break-inside: avoid;
-            }
-            .risk-badge {
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            header {
-                margin-bottom: 10px;
-                padding-bottom: 10px;
-            }
-            header h1 {
-                font-size: 20px;
-            }
-            .user-info {
-                padding: 8px 12px;
-                margin-bottom: 10px;
-                background: #f4f4f4 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            .user-info input {
-                border: none;
-                background: transparent;
-                font-weight: bold;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生活事件壓力量表 (Life Events Stress Scale)</title>
+<style>
+  :root { --primary: #1a5276; --secondary: #2980b9; --bg: #f4f7f9; --border: #d6eaf8; }
+  * { box-sizing: border-box; font-family: "Microsoft JhengHei", "PingFang HK", sans-serif; }
+  body { background: var(--bg); color: #2c3e50; margin: 0; padding: 20px; line-height: 1.5; }
+  .container { max-width: 960px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,.08); }
+  header { text-align: center; border-bottom: 3px solid var(--primary); padding-bottom: 12px; margin-bottom: 18px; }
+  header h1 { color: var(--primary); margin: 0 0 6px; font-size: 25px; }
+  header p { color: #555; margin: 0; font-size: 14px; }
+  .user-info { display: flex; flex-wrap: wrap; gap: 15px; background: #ebf5fb; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+  .user-info label { display: flex; align-items: center; gap: 8px; font-weight: bold; color: var(--primary); }
+  .user-info input { padding: 5px 10px; border: 1px solid #aed6f1; border-radius: 4px; }
+  .instruction { background: #fdfefe; border-left: 4px solid var(--secondary); padding: 8px 14px; margin-bottom: 18px; font-size: 14px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+  .col-head { display: flex; justify-content: space-between; background: #aed6f1; color: var(--primary); font-weight: bold; padding: 6px 12px; border-radius: 6px; font-size: 13px; }
+  .item { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: #fff; }
+  .item:hover { background: #ebf5fb; }
+  .item.checked { background: #d4e6f1; border-color: var(--secondary); font-weight: bold; }
+  .item-l { display: flex; align-items: flex-start; gap: 8px; padding-right: 8px; }
+  .item-l input { margin-top: 4px; transform: scale(1.2); cursor: pointer; }
+  .num { color: var(--secondary); font-weight: bold; min-width: 24px; }
+  .note { display: block; font-size: 11px; color: #666; font-weight: normal; }
+  .pts { background: var(--primary); color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; white-space: nowrap; }
+  .result { margin-top: 25px; padding: 18px; border-radius: 10px; background: #f8f9f9; border: 2px solid var(--primary); }
+  .score-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 10px; }
+  .total-box { font-size: 20px; font-weight: bold; }
+  .total-num { font-size: 30px; color: var(--primary); margin: 0 4px; }
+  .badge { padding: 6px 14px; border-radius: 6px; color: #fff; font-weight: bold; }
+  .low { background: #27ae60; } .med { background: #f39c12; } .high { background: #c0392b; }
+  .summary { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #ccc; font-size: 14px; }
+  .summary ul { margin: 6px 0 0; padding-left: 20px; columns: 2; }
+  .actions { margin-top: 18px; display: flex; gap: 12px; justify-content: center; }
+  button { padding: 10px 20px; font-size: 15px; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; color: #fff; }
+  .btn-print { background: var(--primary); } .btn-reset { background: #95a5a6; }
+  footer { margin-top: 20px; padding-top: 10px; border-top: 1px solid #eee; font-size: 12px; color: #666; }
+  @media (max-width: 768px) { .cols, .summary ul { grid-template-columns: 1fr; columns: 1; } }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; padding: 0; max-width: 100%; }
+    .actions, .instruction { display: none !important; }
+    .cols { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .col { gap: 2px; }
+    .col-head { padding: 2px 6px; font-size: 10px; background: #e1eef7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .item { padding: 2px 5px; font-size: 10.5px; border: 1px solid #ccc; }
+    .pts { background: #eee !important; color: #000 !important; border: 1px solid #999; font-size: 9.5px; padding: 1px 4px; }
+    .item.checked { background: #e8f4f8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .result { margin-top: 10px; padding: 10px; page-break-inside: avoid; }
+    .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .user-info { padding: 6px 10px; margin-bottom: 8px; background: #f4f4f4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .user-info input { border: none; background: transparent; font-weight: bold; }
+  }
+</style>
 </head>
 <body>
-
 <div class="container">
-    <header>
-        <h1>生活事件壓力量表 (Life Events Stress Scale)</h1>
-        <p>你有壓力、我有壓力！工作壓力、學業壓力、群眾壓力……在日常生活中，事無大小，似乎都存在壓力。</p>
-    </header>
+  <header>
+    <h1>生活事件壓力量表 (Life Events Stress Scale)</h1>
+    <p>你有壓力、我有壓力！工作壓力、學業壓力、群眾壓力……在日常生活中，事無大小，似乎都存在壓力。</p>
+  </header>
 
-    <div class="user-info">
-        <label>受測者姓名／代號：<input type="text" id="userName" placeholder="選填（供報告顯示）"></label>
-        <label>評估日期：<input type="date" id="evalDate"></label>
+  <div class="user-info">
+    <label>受測者姓名／代號：<input type="text" id="userName" placeholder="選填（供報告顯示）"></label>
+    <label>評估日期：<input type="date" id="evalDate"></label>
+  </div>
+
+  <div class="instruction"><strong>填寫說明：</strong>請回顧過去一年內，是否曾發生以下事件。勾選所有符合你情況的項目，系統將自動計算總分並生成報告。</div>
+
+  <div class="cols">
+    <div class="col" id="col1"><div class="col-head"><span>事件 1–21：生活事件</span><span>壓力分數</span></div></div>
+    <div class="col" id="col2"><div class="col-head"><span>事件 22–43：生活事件</span><span>壓力分數</span></div></div>
+  </div>
+
+  <div class="result">
+    <div class="score-row">
+      <div class="total-box">你的壓力總分：<span class="total-num" id="totalScore">0</span> 分</div>
+      <div class="badge low" id="riskBadge">風險程度：一般</div>
     </div>
-
-    <div class="instruction">
-        <strong>填寫說明：</strong>請回顧過去一年內，是否曾發生以下事件。勾選所有符合你情況的項目，系統將自動計算總分並生成報告。
+    <div id="analysisText"><strong>評估分析：</strong>低於 149 分風險程度：<strong>一般</strong>。大約有 30% 的機會罹患身心疾病。</div>
+    <div class="summary" id="selectedSummary" style="display:none;">
+      <strong>已勾選的生活事件明細：</strong>
+      <ul id="selectedList"></ul>
     </div>
+    <div class="actions">
+      <button class="btn-print" onclick="window.print()">🖨️ 列印 / 另存 PDF 報告</button>
+      <button class="btn-reset" onclick="resetForm()">🔄 重新填寫</button>
+    </div>
+  </div>
 
-    <div class="events-columns" id="eventsContainer">
-        <!-- 左欄：事件 1 - 21 -->
-        <div class="events-col">
-            <div class="col-header"><span>事件 1–21：生活事件</span><span>壓力分數</span></div>
-            <label class="event-item"><div class="event-left"><input type="checkbox" data-score="100" data-title="1. 配偶死亡"><span class="event-num">1.</span><span>配偶死亡</span></div><span class="event-score">100 分</span></label>
+  <footer>
+    <p><strong>注意事項：</strong>這只是初步測試，絕對不能代替專業的臨床評估，如你對身心疾病有任何疑問，請尋求專業協助。</p>
+    <p><strong>求助熱線（香港）：</strong>心晴行動熱線：<strong>2301 2303</strong>（星期一至五 10:00–13:00 及 14:00–17:00；星期六 10:00–13:00）。</p>
+    <p><em>資料來源：Holmes, T. H., & Rahe, R. H. (1967). The social readjustment rating scale. Journal of Psychosomatic Research, 11, 213-218.</em></p>
+  </footer>
+</div>
+
+<script>
+const data = [
+  [1,"配偶死亡",100],[2,"離婚",73],[3,"分居（婚姻）",65],[4,"入獄",63],[5,"近親或家庭成員死亡",63],
+  [6,"個人疾病或受傷",53],[7,"結婚",50],[8,"被解雇",47],[9,"破鏡重圓",45],[10,"退休",45],
+  [11,"家人的健康情形改變",44],[12,"懷孕",40],[13,"性困難",39],[14,"家庭成員增加（新生兒降臨）",39],[15,"事業再適應",39],
+  [16,"經濟狀況改變",38],[17,"好友死亡",37],[18,"換不同的工作",36],[19,"與配偶爭執的次數改變",35],
+  [20,"房屋貸款超過美金一萬元",31,"註：數額依各地狀況改變，例如香港可能是100萬港元。"],[21,"抵押品贖回權被取消",30],
+  [22,"工作職責的改變",29],[23,"子女離家",29],[24,"與姻親發生衝突（或有問題）",29],[25,"個人非凡的成就",28],
+  [26,"妻子開始或停止工作",26],[27,"學校開始或結束",26],[28,"生活起居、環境等的改變",25],[29,"改變個人習慣",24],
+  [30,"與上司不合",23],[31,"工作時間或條件改變",20],[32,"搬家",20],[33,"轉學或重回學校",20],
+  [34,"改變休閒習慣",19],[35,"改變宗教活動",19],[36,"改變社交活動",18],[37,"新增小額的貸款",17],
+  [38,"睡眠習慣改變",16],[39,"家人團聚次數改變",15],[40,"飲食習慣改變",15],[41,"重要節日或假期",13],
+  [42,"聖誕節（新年）",12],[43,"輕微違法（如交通罰單）",11]
+];
+
+document.getElementById('evalDate').valueAsDate = new Date();
+const col1 = document.getElementById('col1'), col2 = document.getElementById('col2');
+
+data.forEach(([id, title, score, note]) => {
+  const lbl = document.createElement('label');
+  lbl.className = 'item';
+  lbl.innerHTML = `<div class="item-l"><input type="checkbox" data-s="${score}" data-t="${id}. ${title}"><span class="num">${id}.</span><div><span>${title}</span>${note ? `<span class="note">${note}</span>` : ''}</div></div><span class="pts">${score} 分</span>`;
+  (id <= 21 ? col1 : col2).appendChild(lbl);
+});
+
+const cbs = document.querySelectorAll('input[type="checkbox"]');
+cbs.forEach(cb => cb.addEventListener('change', calc));
+
+function calc() {
+  let total = 0, list = [];
+  cbs.forEach(cb => {
+    const row = cb.closest('.item');
+    if (cb.checked) {
+      total += +cb.dataset.s;
+      list.push(`${cb.dataset.t} (${cb.dataset.s}分)`);
+      row.classList.add('checked');
+    } else row.classList.remove('checked');
+  });
+  document.getElementById('totalScore').textContent = total;
+  const badge = document.getElementById('riskBadge'), txt = document.getElementById('analysisText');
+  if (total < 150) {
+    badge.textContent = '風險程度：一般'; badge.className = 'badge low';
+    txt.innerHTML = '<strong>評估分析：</strong>低於 149 分風險程度：<strong>一般</strong>。大約有 30% 的機會罹患身心疾病。';
+  } else if (total <= 299) {
+    badge.textContent = '風險程度：中等'; badge.className = 'badge med';
+    txt.innerHTML = '<strong>評估分析：</strong>150～299 分風險程度：<strong>中等</strong>。大約有 50% 的機會罹患身心疾病。';
+  } else {
+    badge.textContent = '風險程度：較高'; badge.className = 'badge high';
+    txt.innerHTML = '<strong>評估分析：</strong>300 分以上風險程度：<strong>較高</strong>。大約有 80% 的機會罹患身心疾病。';
+  }
+  const sum = document.getElementById('selectedSummary'), ul = document.getElementById('selectedList');
+  sum.style.display = list.length ? 'block' : 'none';
+  ul.innerHTML = list.map(i => `<li>${i}</li>`).join('');
+}
+
+function resetForm() {
+  cbs.forEach(cb => cb.checked = false);
+  document.getElementById('userName').value = '';
+  calc();
+}
+</script>
+</body>
+</html>
