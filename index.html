@@ -15,58 +15,50 @@
             --med-risk: #f39c12;
             --high-risk: #c0392b;
         }
-
         * {
             box-sizing: border-box;
             font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", sans-serif;
         }
-
         body {
             background-color: var(--bg-light);
             color: var(--text-dark);
             margin: 0;
             padding: 20px;
-            line-height: 1.6;
+            line-height: 1.5;
         }
-
         .container {
             max-width: 960px;
             margin: 0 auto;
             background: #ffffff;
-            padding: 30px 40px;
+            padding: 30px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
-
         header {
             text-align: center;
             border-bottom: 3px solid var(--primary);
-            padding-bottom: 20px;
-            margin-bottom: 25px;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
         }
-
         header h1 {
             color: var(--primary);
-            margin: 0 0 10px 0;
-            font-size: 28px;
+            margin: 0 0 8px 0;
+            font-size: 26px;
         }
-
         header p {
             color: #555;
             margin: 0;
-            font-size: 15px;
+            font-size: 14px;
         }
-
         .user-info {
             display: flex;
             flex-wrap: wrap;
             gap: 15px;
             background: #ebf5fb;
-            padding: 15px 20px;
+            padding: 12px 18px;
             border-radius: 8px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
-
         .user-info label {
             display: flex;
             align-items: center;
@@ -74,29 +66,24 @@
             font-weight: bold;
             color: var(--primary);
         }
-
         .user-info input {
-            padding: 6px 10px;
+            padding: 5px 10px;
             border: 1px solid #aed6f1;
             border-radius: 4px;
             font-size: 14px;
         }
-
         .instruction {
             background: #fdfefe;
             border-left: 4px solid var(--secondary);
             padding: 10px 15px;
             margin-bottom: 20px;
             font-size: 14px;
-            color: #444;
         }
-
         .events-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px 25px;
+            gap: 8px 20px;
         }
-
         .event-item {
             display: flex;
             align-items: center;
@@ -105,46 +92,39 @@
             border: 1px solid var(--border-color);
             border-radius: 6px;
             cursor: pointer;
-            transition: all 0.2s ease;
             background: #fff;
+            transition: background-color 0.2s;
         }
-
         .event-item:hover {
             background-color: #ebf5fb;
         }
-
         .event-item.checked {
             background-color: #d4e6f1;
             border-color: var(--secondary);
             font-weight: bold;
         }
-
         .event-left {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
-            padding-right: 10px;
+            gap: 8px;
+            padding-right: 8px;
         }
-
         .event-left input[type="checkbox"] {
             margin-top: 4px;
             transform: scale(1.2);
             cursor: pointer;
         }
-
         .event-num {
             color: var(--secondary);
             font-weight: bold;
             min-width: 24px;
         }
-
         .event-note {
             display: block;
             font-size: 12px;
             color: #666;
             font-weight: normal;
         }
-
         .event-score {
             background: var(--primary);
             color: #fff;
@@ -154,16 +134,13 @@
             font-weight: bold;
             white-space: nowrap;
         }
-
-        /* 結果與報告區塊 */
         .result-section {
-            margin-top: 35px;
-            padding: 25px;
+            margin-top: 30px;
+            padding: 20px;
             border-radius: 10px;
             background: #f8f9f9;
             border: 2px solid var(--primary);
         }
-
         .score-display {
             display: flex;
             justify-content: space-between;
@@ -171,104 +148,76 @@
             flex-wrap: wrap;
             gap: 15px;
             border-bottom: 1px solid #ddd;
-            padding-bottom: 15px;
-            margin-bottom: 15px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
         }
-
         .total-score-box {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: bold;
         }
-
         .total-score-num {
-            font-size: 36px;
+            font-size: 32px;
             color: var(--primary);
             margin: 0 5px;
         }
-
         .risk-badge {
-            padding: 8px 16px;
+            padding: 6px 14px;
             border-radius: 6px;
             color: #fff;
             font-weight: bold;
-            font-size: 16px;
         }
-
         .risk-low { background-color: var(--low-risk); }
         .risk-med { background-color: var(--med-risk); }
         .risk-high { background-color: var(--high-risk); }
-
-        .analysis-text {
-            font-size: 15px;
-            margin-bottom: 15px;
-        }
-
         .selected-summary {
-            margin-top: 15px;
-            padding-top: 15px;
+            margin-top: 12px;
+            padding-top: 12px;
             border-top: 1px dashed #ccc;
             font-size: 14px;
         }
-
         .selected-summary ul {
             margin: 8px 0 0 0;
             padding-left: 20px;
             columns: 2;
         }
-
         .actions {
-            margin-top: 25px;
+            margin-top: 20px;
             display: flex;
             gap: 15px;
             justify-content: center;
         }
-
         button {
-            padding: 12px 24px;
-            font-size: 16px;
+            padding: 10px 22px;
+            font-size: 15px;
             font-weight: bold;
             border: none;
             border-radius: 6px;
             cursor: pointer;
-            transition: opacity 0.2s;
         }
-
         button:hover {
             opacity: 0.9;
         }
-
         .btn-print {
             background-color: var(--primary);
             color: white;
         }
-
         .btn-reset {
             background-color: #95a5a6;
             color: white;
         }
-
         footer {
-            margin-top: 30px;
-            padding-top: 15px;
+            margin-top: 25px;
+            padding-top: 12px;
             border-top: 1px solid #eee;
             font-size: 12px;
             color: #666;
         }
-
-        /* 響應式設計 */
         @media (max-width: 768px) {
-            .events-grid {
+            .events-grid, .selected-summary ul {
                 grid-template-columns: 1fr;
-            }
-            .selected-summary ul {
                 columns: 1;
             }
-            .container {
-                padding: 20px;
-            }
         }
-
-        /* 列印 / 匯出 PDF 專用樣式 */
         @media print {
             body {
                 background: #fff;
@@ -284,10 +233,10 @@
             }
             .events-grid {
                 grid-template-columns: 1fr 1fr;
-                gap: 4px 12px;
+                gap: 3px 10px;
             }
             .event-item {
-                padding: 3px 6px;
+                padding: 2px 6px;
                 font-size: 11px;
                 border: 1px solid #ccc;
             }
@@ -296,7 +245,7 @@
                 color: #000 !important;
                 border: 1px solid #999;
                 font-size: 10px;
-                padding: 1px 5px;
+                padding: 1px 4px;
             }
             .event-item.checked {
                 background-color: #e8f4f8 !important;
@@ -304,8 +253,8 @@
                 print-color-adjust: exact;
             }
             .result-section {
-                margin-top: 15px;
-                padding: 15px;
+                margin-top: 12px;
+                padding: 12px;
                 page-break-inside: avoid;
             }
             .risk-badge {
@@ -348,32 +297,13 @@
     </div>
 
     <div class="instruction">
-        <strong>填寫說明：</strong>請回顧過去一年內，你的日常生活中是否曾發生以下事件。請點選所有符合你情況的項目（若同一事件發生多次，請按實際情況勾選），系統將自動計算你的壓力總分並生成評估報告。
+        <strong>填寫說明：</strong>請回顧過去一年內，是否曾發生以下事件。勾選所有符合你情況的項目，系統將自動計算總分並生成報告。
     </div>
 
-    <div class="events-grid" id="eventsContainer"></div>
-
-    <div class="result-section" id="reportSection">
-        <div class="score-display">
-            <div class="total-score-box">
-                你的壓力總分：<span class="total-score-num" id="totalScore">0</span> 分
-            </div>
-            <div class="risk-badge risk-low" id="riskBadge">風險程度：一般</div>
-        </div>
-
-        <div class="analysis-text" id="analysisText">
-            <strong>評估分析：</strong>低於 149 分風險程度：一般。大約有 30% 的機會罹患身心疾病。
-        </div>
-
-        <div class="selected-summary" id="selectedSummary" style="display: none;">
-            <strong>已勾選的生活事件明細：</strong>
-            <ul id="selectedList"></ul>
-        </div>
-
-        <div class="actions">
-            <button class="btn-print" onclick="window.print()">🖨️ 列印 / 另存 PDF 報告</button>
-            <button class="btn-reset" onclick="resetForm()">🔄 重新填寫</button>
-        </div>
-    </div>
-
-    <footer>
+    <div class="events-grid" id="eventsContainer">
+        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="100" data-title="1. 配偶死亡"><span class="event-num">1.</span><span>配偶死亡</span></div><span class="event-score">100 分</span></label>
+        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="73" data-title="2. 離婚"><span class="event-num">2.</span><span>離婚</span></div><span class="event-score">73 分</span></label>
+        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="65" data-title="3. 分居（婚姻）"><span class="event-num">3.</span><span>分居（婚姻）</span></div><span class="event-score">65 分</span></label>
+        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="63" data-title="4. 入獄"><span class="event-num">4.</span><span>入獄</span></div><span class="event-score">63 分</span></label>
+        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="63" data-title="5. 近親或家庭成員死亡"><span class="event-num">5.</span><span>近親或家庭成員死亡</span></div><span class="event-score">63 分</span></label>
+        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="53" data-title="6. 個人疾病或受傷"><span class="event-num">6.</span><span>個人疾病或受傷</span></div><span class="event-score">53 分</span></label>
