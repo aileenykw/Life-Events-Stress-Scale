@@ -79,10 +79,27 @@
             margin-bottom: 20px;
             font-size: 14px;
         }
-        .events-grid {
+        /* 左右兩欄直向排列，完全跟足圖片順序 */
+        .events-columns {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px 20px;
+            gap: 20px;
+            align-items: start;
+        }
+        .events-col {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .col-header {
+            display: flex;
+            justify-content: space-between;
+            background: #aed6f1;
+            color: var(--primary);
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
         }
         .event-item {
             display: flex;
@@ -213,8 +230,11 @@
             color: #666;
         }
         @media (max-width: 768px) {
-            .events-grid, .selected-summary ul {
+            .events-columns {
                 grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .selected-summary ul {
                 columns: 1;
             }
         }
@@ -231,9 +251,19 @@
             .actions, .instruction {
                 display: none !important;
             }
-            .events-grid {
+            .events-columns {
                 grid-template-columns: 1fr 1fr;
-                gap: 3px 10px;
+                gap: 12px;
+            }
+            .events-col {
+                gap: 3px;
+            }
+            .col-header {
+                padding: 3px 6px;
+                font-size: 10px;
+                background: #e1eef7 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
             .event-item {
                 padding: 2px 6px;
@@ -300,10 +330,8 @@
         <strong>填寫說明：</strong>請回顧過去一年內，是否曾發生以下事件。勾選所有符合你情況的項目，系統將自動計算總分並生成報告。
     </div>
 
-    <div class="events-grid" id="eventsContainer">
-        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="100" data-title="1. 配偶死亡"><span class="event-num">1.</span><span>配偶死亡</span></div><span class="event-score">100 分</span></label>
-        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="73" data-title="2. 離婚"><span class="event-num">2.</span><span>離婚</span></div><span class="event-score">73 分</span></label>
-        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="65" data-title="3. 分居（婚姻）"><span class="event-num">3.</span><span>分居（婚姻）</span></div><span class="event-score">65 分</span></label>
-        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="63" data-title="4. 入獄"><span class="event-num">4.</span><span>入獄</span></div><span class="event-score">63 分</span></label>
-        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="63" data-title="5. 近親或家庭成員死亡"><span class="event-num">5.</span><span>近親或家庭成員死亡</span></div><span class="event-score">63 分</span></label>
-        <label class="event-item"><div class="event-left"><input type="checkbox" data-score="53" data-title="6. 個人疾病或受傷"><span class="event-num">6.</span><span>個人疾病或受傷</span></div><span class="event-score">53 分</span></label>
+    <div class="events-columns" id="eventsContainer">
+        <!-- 左欄：事件 1 - 21 -->
+        <div class="events-col">
+            <div class="col-header"><span>事件 1–21：生活事件</span><span>壓力分數</span></div>
+            <label class="event-item"><div class="event-left"><input type="checkbox" data-score="100" data-title="1. 配偶死亡"><span class="event-num">1.</span><span>配偶死亡</span></div><span class="event-score">100 分</span></label>
